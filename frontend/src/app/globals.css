@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-void: #04060d;
+  --color-cyan-electric: #00e5ff;
+  --color-cobalt: #2563eb;
+  --color-neon-red: #ff2a4b;
+
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  background-color: #04060d;
+  color: #e6edf7;
+}
+
+html,
+body {
+  background-color: #04060d;
+  color: #e6edf7;
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.liquid-glass {
+  background: rgba(8, 12, 24, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 12px 40px -12px rgba(0, 0, 0, 0.65);
+}
+
+.glass-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.glass-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.glass-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+.glass-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.4);
+}

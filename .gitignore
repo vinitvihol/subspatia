@@ -1,0 +1,33 @@
+# Environment
+.env
+.env.local
+
+# Python
+**/.venv/
+**/__pycache__/
+*.py[cod]
+
+# Backend caches (indices/**/*.npz are intentionally committed for Docker builds)
+backend/.cache/
+!backend/indices/
+!backend/indices/**/*.npz
+
+# ML pipeline artifacts
+ml_pipeline/.cache/
+ml_pipeline/data/*
+!ml_pipeline/data/.gitkeep
+ml_pipeline/raw_data/*
+!ml_pipeline/raw_data/.gitkeep
+ml_pipeline/datasets/*
+!ml_pipeline/datasets/.gitkeep
+ml_pipeline/outputs/*
+!ml_pipeline/outputs/.gitkeep
+
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# OS
+.DS_Store
+Thumbs.db

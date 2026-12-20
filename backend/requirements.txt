@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+numpy
+psycopg2-binary
+pydantic
+python-dotenv

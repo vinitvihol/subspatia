@@ -1,0 +1,44 @@
+name: Subspatia Daily Live Sync
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+    inputs:
+      world:
+        description: "Target world slug"
+        required: false
+        default: "cinema"
+      limit:
+        description: "Number of fresh items to ingest"
+        required: false
+        default: "20"
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: ml_pipeline/requirements.txt
+
+      - name: Install ML pipeline dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r ml_pipeline/requirements.txt
+
+      - name: Run coordinate-stable live sync (umap_model.transform)
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: |
+          WORLD="${{ github.event.inputs.world || 'cinema' }}"
+          LIMIT="${{ github.event.inputs.limit || '20' }}"
+          python ml_pipeline/sync_live.py --world "$WORLD" --limit "$LIMIT"

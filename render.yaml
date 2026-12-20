@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: subspatia-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: INDEX_DIR
+        value: /app/indices
+      - key: ALLOWED_ORIGINS
+        value: https://subspatia.vercel.app,http://localhost:3000
+      - key: ALLOWED_ORIGIN_REGEX
+        value: https://.*\.vercel\.app
+      - key: DATABASE_URL
+        sync: false
